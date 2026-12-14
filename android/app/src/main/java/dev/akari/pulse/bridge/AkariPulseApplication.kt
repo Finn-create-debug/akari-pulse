@@ -10,6 +10,7 @@ import dev.akari.pulse.bridge.phonehealth.VivoPrivateHealthController
 import dev.akari.pulse.bridge.phonehealth.VivoPrivateHealthReader
 import dev.akari.pulse.bridge.phonehealth.VivoTodayActivityReader
 import dev.akari.pulse.bridge.settings.BridgePreferences
+import dev.akari.pulse.bridge.sync.DailySyncScheduler
 import dev.akari.pulse.bridge.sync.SyncScheduler
 import dev.akari.pulse.bridge.transport.rpc.OfficialRpcReceiverAdapter
 import kotlinx.coroutines.CoroutineScope
@@ -48,6 +49,7 @@ class AkariPulseApplication : Application() {
             vivoPrivateHealth = vivoPrivateHealth,
         )
         SyncScheduler.ensurePeriodic(this)
+        DailySyncScheduler.ensureDaily(this)
         if (BuildConfig.VIVO_RPC_APP_ID > 0 && preferences.summary.value.hasRpcEncryption) {
             applicationScope.launch { officialRpc.start() }
         }
