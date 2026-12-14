@@ -26,8 +26,8 @@ android {
         applicationId = "dev.akari.pulse.bridge"
         minSdk = 28
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         manifestPlaceholders["vivoRpcAppId"] = vivoRpcAppId
         buildConfigField("int", "VIVO_RPC_APP_ID", vivoRpcAppId)
 
